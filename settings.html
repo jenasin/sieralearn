@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="SieraLingo - Settings">
+  <meta name="theme-color" content="#000000">
+
+  <link rel="manifest" href="./manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+  <title>Settings - SieraLingo</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="offline-indicator">Offline Mode</div>
+
+  <div class="container">
+    <a href="./index.html" class="nav-back" id="nav-back">Home</a>
+
+    <header class="header">
+      <h1 id="page-title">Settings</h1>
+    </header>
+
+    <main>
+      <!-- Language selection -->
+      <section class="settings-section">
+        <h2 class="settings-title" id="language-title">Display Language</h2>
+        <div class="radio-group" id="language-options">
+          <label class="radio-option" id="lang-en-option">
+            <input type="radio" name="language" value="en" id="lang-en">
+            <span>English</span>
+          </label>
+          <label class="radio-option" id="lang-krio-option">
+            <input type="radio" name="language" value="krio" id="lang-krio">
+            <span>Krio</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Profile management -->
+      <section class="settings-section">
+        <h2 class="settings-title" id="profile-section-title">Learning Profile</h2>
+
+        <div id="profile-info" class="card" style="display: none;">
+          <p id="profile-text">Your learning profile helps us personalize lessons for you.</p>
+          <div class="profile-grid" id="profile-display">
+            <!-- Profile details here -->
+          </div>
+        </div>
+
+        <div id="no-profile-info" class="status status-info" style="display: none;">
+          <p id="no-profile-message">You haven't completed an assessment yet.</p>
+        </div>
+
+        <button class="btn btn-secondary btn-small" id="btn-retake" onclick="retakeAssessment()">
+          Retake Assessment
+        </button>
+      </section>
+
+      <!-- Data management -->
+      <section class="settings-section">
+        <h2 class="settings-title" id="data-section-title">Data Management</h2>
+
+        <button class="btn btn-secondary btn-small" id="btn-clear-data" onclick="confirmClearData()">
+          Clear All Data
+        </button>
+
+        <p style="font-size: 0.85rem; color: #666; margin-top: 10px;" id="clear-warning">
+          This will delete your profile and learning progress.
+        </p>
+      </section>
+
+      <!-- App info -->
+      <section class="settings-section">
+        <h2 class="settings-title" id="about-title">About</h2>
+        <div class="card">
+          <p><strong>SieraLingo</strong> v1.0</p>
+          <p style="margin-top: 10px; font-size: 0.9rem;">
+            An offline learning app for African learners.
+            Works without internet after first load.
+          </p>
+          <p style="margin-top: 10px; font-size: 0.85rem; color: #666;">
+            Powered by WebLLM with on-device AI.
+          </p>
+        </div>
+      </section>
+
+      <!-- Save button -->
+      <button class="btn" id="btn-save" onclick="saveSettings()">
+        Save Settings
+      </button>
+    </main>
+
+    <footer class="footer">
+      <p>All data is stored locally on your device.</p>
+    </footer>
+  </div>
+
+  <script src="./db.js"></script>
+  <script src="./app.js"></script>
+  <script src="./settings.js"></script>
+</body>
+</html>

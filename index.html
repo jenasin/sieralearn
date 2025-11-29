@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="SieraLingo - Offline learning app for African learners">
+  <meta name="theme-color" content="#000000">
+
+  <!-- PWA manifest -->
+  <link rel="manifest" href="./manifest.json">
+
+  <!-- iOS PWA support -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="SieraLingo">
+
+  <title>SieraLingo</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <!-- Offline indicator -->
+  <div class="offline-indicator">Offline Mode</div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1 id="app-title">SieraLingo</h1>
+      <p class="subtitle" id="app-subtitle">Learn at your own pace</p>
+    </header>
+
+    <!-- Main content -->
+    <main>
+      <!-- Profile summary card (shown if profile exists) -->
+      <div id="profile-card" class="card" style="display: none;">
+        <h2 class="card-title" id="profile-title">Your Learning Profile</h2>
+        <div class="profile-grid" id="profile-grid">
+          <!-- Filled dynamically -->
+        </div>
+      </div>
+
+      <!-- No profile message (shown if no profile) -->
+      <div id="no-profile-card" class="card" style="display: none;">
+        <p id="no-profile-text">Complete an assessment to personalize your learning experience.</p>
+      </div>
+
+      <!-- Model status -->
+      <div class="model-status" id="model-status" style="display: none;">
+        <div class="model-status-item">
+          <span class="model-name">Assessment AI</span>
+          <span class="model-state" id="assessment-model-state">Not loaded</span>
+        </div>
+        <div class="model-status-item">
+          <span class="model-name">Tutor AI</span>
+          <span class="model-state" id="tutor-model-state">Not loaded</span>
+        </div>
+      </div>
+
+      <!-- Main navigation buttons -->
+      <nav>
+        <a href="./assessment.html" class="btn" id="btn-assessment">
+          Start Assessment
+        </a>
+
+        <a href="./lesson.html" class="btn btn-secondary" id="btn-lesson">
+          Continue Learning
+        </a>
+
+        <a href="./settings.html" class="btn btn-secondary btn-small" id="btn-settings">
+          Settings
+        </a>
+      </nav>
+
+      <!-- WebGPU warning -->
+      <div id="webgpu-warning" class="status status-error" style="display: none;">
+        <strong>WebGPU not supported</strong><br>
+        Your browser doesn't support WebGPU. The AI features won't work. Please use a modern browser like Chrome 113+ or Edge 113+.
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>SieraLingo v1.0</p>
+      <p>Works offline after first load</p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module">
+    // Import WebLLM from CDN
+    import * as webllm from 'https://esm.run/@mlc-ai/web-llm';
+    window.webllm = webllm;
+  </script>
+  <script src="./db.js"></script>
+  <script src="./app.js"></script>
+  <script>
+    // Home page specific logic
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Wait for app initialization
+      await new Promise(resolve => setTimeout(resolve, 100));
+
+      // Check WebGPU support
+      const hasWebGPU = await window.SieraApp.checkWebGPUSupport();
+      if (!hasWebGPU) {
+        document.getElementById('webgpu-warning').style.display = 'block';
+      }
+
+      // Load and display profile if exists
+      const profile = await window.SieraDB.loadCognitiveProfile();
+
+      if (profile) {
+        document.getElementById('profile-card').style.display = 'block';
+        document.getElementById('no-profile-card').style.display = 'none';
+
+        const grid = document.getElementById('profile-grid');
+        grid.innerHTML = `
+          <div class="profile-item">
+            <div class="profile-label">${window.SieraApp.t('readingLevel')}</div>
+            <div class="profile-value">${profile.reading_level || 'N/A'}</div>
+          </div>
+          <div class="profile-item">
+            <div class="profile-label">${window.SieraApp.t('preferredMode')}</div>
+            <div class="profile-value">${profile.preferred_mode || 'N/A'}</div>
+          </div>
+          <div class="profile-item">
+            <div class="profile-label">${window.SieraApp.t('processingSpeed')}</div>
+            <div class="profile-value">${Math.round((profile.processing_speed || 0) * 100)}%</div>
+          </div>
+          <div class="profile-item">
+            <div class="profile-label">${window.SieraApp.t('numeracy')}</div>
+            <div class="profile-value">${Math.round((profile.numeracy || 0) * 100)}%</div>
+          </div>
+        `;
+      } else {
+        document.getElementById('profile-card').style.display = 'none';
+        document.getElementById('no-profile-card').style.display = 'block';
+      }
+
+      // Update UI text based on language
+      updateUILanguage();
+    });
+
+    function updateUILanguage() {
+      const t = window.SieraApp.t;
+      document.getElementById('app-title').textContent = t('appTitle');
+      document.getElementById('app-subtitle').textContent = t('appSubtitle');
+      document.getElementById('btn-assessment').textContent = t('startAssessment');
+      document.getElementById('btn-lesson').textContent = t('continueLearning');
+      document.getElementById('btn-settings').textContent = t('settings');
+      document.getElementById('profile-title').textContent = t('yourProfile');
+      document.getElementById('no-profile-text').textContent = t('noProfile');
+    }
+  </script>
+</body>
+</html>

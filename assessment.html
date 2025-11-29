@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="SieraLingo - Assessment">
+  <meta name="theme-color" content="#000000">
+
+  <link rel="manifest" href="./manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+  <title>Assessment - SieraLingo</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="offline-indicator">Offline Mode</div>
+
+  <div class="container">
+    <a href="./index.html" class="nav-back" id="nav-back">Home</a>
+
+    <header class="header">
+      <h1 id="page-title">Assessment</h1>
+      <p class="subtitle" id="page-subtitle">Answer these questions to personalize your learning</p>
+    </header>
+
+    <main>
+      <!-- Progress bar -->
+      <div class="progress-container">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+        </div>
+        <p class="progress-text" id="progress-text">Question 1 of 5</p>
+      </div>
+
+      <!-- Question container -->
+      <div id="question-container">
+        <!-- Questions will be rendered here -->
+      </div>
+
+      <!-- Loading state (shown during AI analysis) -->
+      <div id="loading-container" style="display: none;">
+        <div class="loading">
+          <div class="loading-spinner"></div>
+          <p class="loading-text" id="loading-text">Loading AI model...</p>
+          <p class="loading-progress" id="loading-progress"></p>
+        </div>
+      </div>
+
+      <!-- Results container -->
+      <div id="results-container" style="display: none;">
+        <div class="card">
+          <h2 class="card-title" id="results-title">Assessment Complete!</h2>
+          <p id="results-message">Your cognitive profile has been created.</p>
+
+          <div class="profile-grid" id="results-profile">
+            <!-- Profile will be displayed here -->
+          </div>
+
+          <div style="margin-top: 25px;">
+            <a href="./lesson.html" class="btn" id="btn-start-learning">Start Learning</a>
+            <a href="./index.html" class="btn btn-secondary" id="btn-go-home">Go Home</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import * as webllm from 'https://esm.run/@mlc-ai/web-llm';
+    window.webllm = webllm;
+  </script>
+  <script src="./db.js"></script>
+  <script src="./app.js"></script>
+  <script src="./assessment.js"></script>
+</body>
+</html>

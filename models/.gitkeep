@@ -1,0 +1,2 @@
+# This folder is for local GGUF model files (optional)
+# WebLLM loads models from CDN by default

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="SieraLingo - Lesson">
+  <meta name="theme-color" content="#000000">
+
+  <link rel="manifest" href="./manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+  <title>Lesson - SieraLingo</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="offline-indicator">Offline Mode</div>
+
+  <div class="container">
+    <a href="./index.html" class="nav-back" id="nav-back">Home</a>
+
+    <header class="header">
+      <h1 id="page-title">Lesson</h1>
+    </header>
+
+    <main>
+      <!-- No profile warning -->
+      <div id="no-profile-warning" class="status status-info" style="display: none;">
+        <p id="warning-text">Please complete an assessment first to personalize your lessons.</p>
+        <a href="./assessment.html" class="btn" style="margin-top: 15px;" id="btn-take-assessment">
+          Take Assessment
+        </a>
+      </div>
+
+      <!-- Loading state -->
+      <div id="loading-container" style="display: none;">
+        <div class="loading">
+          <div class="loading-spinner"></div>
+          <p class="loading-text" id="loading-text">Loading AI tutor...</p>
+          <p class="loading-progress" id="loading-progress"></p>
+        </div>
+      </div>
+
+      <!-- Lesson content -->
+      <div id="lesson-container" style="display: none;">
+        <div class="lesson-content">
+          <div class="lesson-emoji" id="lesson-emoji">📚</div>
+          <h2 class="lesson-title" id="lesson-title">Loading...</h2>
+
+          <!-- English text -->
+          <div class="lesson-text" id="lesson-english">
+            <!-- Lesson content here -->
+          </div>
+
+          <!-- Krio translation (toggle) -->
+          <div id="krio-section">
+            <div class="lesson-krio-label">Krio:</div>
+            <div class="lesson-krio" id="lesson-krio">
+              <!-- Krio translation here -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz section -->
+        <div id="quiz-section" class="card">
+          <h3 class="card-title" id="quiz-title">Check Your Understanding</h3>
+          <div id="quiz-container">
+            <!-- Quiz questions rendered here -->
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div id="lesson-actions" style="margin-top: 20px;">
+          <button class="btn" id="btn-new-lesson" onclick="loadNewLesson()">
+            New Lesson
+          </button>
+          <a href="./index.html" class="btn btn-secondary" id="btn-home">
+            Home
+          </a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import * as webllm from 'https://esm.run/@mlc-ai/web-llm';
+    window.webllm = webllm;
+  </script>
+  <script src="./db.js"></script>
+  <script src="./app.js"></script>
+  <script src="./lesson.js"></script>
+</body>
+</html>
